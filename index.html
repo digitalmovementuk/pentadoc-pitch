@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pentadoc × Digital Movement — SEO Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pd-blue: #0056A7;
+    --pd-blue-bright: #1863DC;
+    --pd-yellow: #F6CE46;
+    --pd-grey: #E2E2E2;
+    --pd-soft: #F4F4F4;
+    --pd-near-black: #141617;
+    --ink: #0a0a0a;
+    --muted: #6b7280;
+    --line: rgba(0,0,0,.08);
+    --line-strong: rgba(0,0,0,.18);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    background: var(--pd-soft);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.5;
+  }
+  .deck { padding: 0 0 120px; }
+
+  /* --- Top bar --- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(244,244,244,.85);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .brand-row { display: flex; align-items: center; gap: 18px; }
+  .brand-row img.pd { height: 28px; }
+  .brand-row .x { color: var(--muted); font-weight: 500; font-size: 13px; letter-spacing: .04em; }
+  .brand-row img.dm { height: 22px; }
+  .lang-switch {
+    display: flex; gap: 0; background: #fff; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px;
+  }
+  .lang-switch button {
+    border: 0; background: transparent; padding: 6px 14px; border-radius: 999px;
+    font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); cursor: pointer; transition: all .2s ease;
+  }
+  .lang-switch button.active { background: var(--pd-blue); color: #fff; }
+  .lang-switch button:hover:not(.active) { color: var(--ink); }
+
+  /* --- Slides --- */
+  .slide {
+    max-width: 1280px; margin: 56px auto;
+    background: #fff;
+    border-radius: 24px;
+    padding: 72px 80px;
+    box-shadow: 0 20px 60px -30px rgba(0,86,167,.18), 0 4px 12px -4px rgba(0,0,0,.04);
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .slide.in { opacity: 1; transform: none; }
+  .slide-num {
+    position: absolute; top: 28px; right: 36px;
+    font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .slide-kicker {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--pd-blue); margin-bottom: 18px;
+    padding: 6px 12px; background: rgba(0,86,167,.08); border-radius: 999px;
+  }
+  .slide h1 {
+    font-size: clamp(40px, 5.6vw, 72px);
+    line-height: 1.02; margin: 0 0 20px;
+    font-weight: 800; letter-spacing: -.02em;
+    color: var(--pd-near-black);
+  }
+  .slide h2 {
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.1; margin: 0 0 16px;
+    font-weight: 700; letter-spacing: -.015em;
+    color: var(--pd-near-black);
+  }
+  .slide h3 {
+    font-size: 18px; font-weight: 600; letter-spacing: -.005em; margin: 0 0 8px;
+  }
+  .slide p.lead { font-size: 20px; color: #2b2f33; max-width: 880px; }
+  .slide p { font-size: 16px; color: #2b2f33; }
+  .slide .accent { color: var(--pd-blue); }
+  .slide .yellow { background: linear-gradient(180deg, transparent 60%, var(--pd-yellow) 60%); padding: 0 4px; }
+
+  /* --- Cover --- */
+  .cover {
+    background: linear-gradient(135deg, var(--pd-blue) 0%, #003e7c 100%);
+    color: #fff; padding: 96px 80px;
+    min-height: 560px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cover::before {
+    content: ""; position: absolute; right: -120px; top: -120px;
+    width: 540px; height: 540px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(246,206,70,.32) 0%, transparent 70%);
+    filter: blur(20px);
+  }
+  .cover::after {
+    content: ""; position: absolute; left: -80px; bottom: -120px;
+    width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(24,99,220,.5) 0%, transparent 70%);
+    filter: blur(40px);
+  }
+  .cover .cover-top { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; }
+  .cover .cover-top img.pd { height: 56px; background: #fff; padding: 12px 18px; border-radius: 10px; }
+  .cover .cover-top .x { color: rgba(255,255,255,.7); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .cover .cover-top img.dm { height: 36px; filter: brightness(0) invert(1); }
+  .cover h1 { color: #fff; }
+  .cover .meta { position: relative; z-index: 2; display: flex; gap: 40px; color: rgba(255,255,255,.85); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .cover .meta strong { color: var(--pd-yellow); font-weight: 700; }
+  .cover h1 .yellow { background: linear-gradient(180deg, transparent 62%, var(--pd-yellow) 62%); color: #fff; }
+
+  /* --- Stat band --- */
+  .stat-band {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 36px 0 12px;
+  }
+  .stat {
+    background: var(--pd-soft); border: 1px solid var(--line);
+    border-radius: 16px; padding: 28px 26px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .stat:hover { transform: translateY(-4px); box-shadow: 0 12px 32px -16px rgba(0,86,167,.3); }
+  .stat .num {
+    font-size: 56px; font-weight: 800; line-height: 1;
+    color: var(--pd-blue); letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 8px; font-weight: 500; }
+
+  /* --- Tables --- */
+  table.kw {
+    width: 100%; border-collapse: collapse; margin: 28px 0 8px;
+    font-size: 15px;
+  }
+  table.kw thead th {
+    text-align: left; padding: 14px 12px;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
+    color: var(--muted); border-bottom: 2px solid var(--pd-blue);
+  }
+  table.kw tbody td {
+    padding: 16px 12px; border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  table.kw tbody tr { transition: background .2s ease; }
+  table.kw tbody tr:hover { background: rgba(0,86,167,.04); }
+  table.kw .rank {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--pd-blue); color: #fff; font-weight: 700; font-size: 13px;
+  }
+  table.kw .kw-term { font-weight: 600; font-size: 16px; }
+  table.kw .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    background: rgba(0,86,167,.1); color: var(--pd-blue);
+  }
+  table.kw .pill.good { background: rgba(34,160,80,.12); color: #1b7a3f; }
+  table.kw .pill.bad { background: rgba(220,60,60,.12); color: #b3261e; }
+  table.kw .pill.warn { background: rgba(246,206,70,.25); color: #8c6a00; }
+  table.kw .num-cell { font-variant-numeric: tabular-nums; font-weight: 600; }
+  table.kw .share-bar {
+    display: flex; align-items: center; gap: 10px;
+  }
+  table.kw .share-bar .bar {
+    flex: 1; height: 8px; background: var(--pd-soft); border-radius: 4px; overflow: hidden;
+  }
+  table.kw .share-bar .bar > span {
+    display: block; height: 100%; background: var(--pd-blue); border-radius: 4px;
+    transform-origin: left center; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  }
+  .slide.in table.kw .share-bar .bar > span { transform: scaleX(var(--w, 0)); }
+
+  /* --- Two col --- */
+  .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+  @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* --- Invisibility list --- */
+  ul.invis { list-style: none; padding: 0; margin: 24px 0 0; }
+  ul.invis li {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 16px;
+    align-items: center; padding: 14px 18px;
+    border: 1px solid var(--line); border-radius: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  ul.invis li:hover { transform: translateX(4px); border-color: var(--pd-blue); }
+  ul.invis .term { font-weight: 600; }
+  ul.invis .vol { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  ul.invis .pos {
+    background: rgba(220,60,60,.12); color: #b3261e;
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --- Take callout --- */
+  .callout {
+    background: linear-gradient(135deg, var(--pd-blue) 0%, #003e7c 100%);
+    color: #fff; padding: 40px 44px; border-radius: 20px; margin-top: 32px;
+    position: relative; overflow: hidden;
+  }
+  .callout::before {
+    content: ""; position: absolute; right: -60px; top: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(246,206,70,.3) 0%, transparent 70%);
+  }
+  .callout h3 { color: var(--pd-yellow); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 12px; font-weight: 700; }
+  .callout p { color: #fff; font-size: 20px; line-height: 1.45; margin: 0; max-width: 920px; position: relative; z-index: 2; }
+  .callout p strong { background: linear-gradient(180deg, transparent 62%, var(--pd-yellow) 62%); color: #fff; font-weight: 800; padding: 0 4px; }
+
+  /* --- Reveal animation chunks --- */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .slide.in .reveal { opacity: 1; transform: none; }
+  .slide.in .reveal:nth-child(2) { transition-delay: .1s; }
+  .slide.in .reveal:nth-child(3) { transition-delay: .2s; }
+  .slide.in .reveal:nth-child(4) { transition-delay: .3s; }
+
+  /* --- Footer --- */
+  .deck-footer {
+    max-width: 1280px; margin: 24px auto 0;
+    padding: 24px 32px; text-align: center;
+    color: var(--muted); font-size: 12px; letter-spacing: .08em;
+  }
+  .deck-footer img { height: 18px; vertical-align: middle; opacity: .6; margin: 0 6px; }
+
+  /* --- Lang vis --- */
+  [data-de], [data-en] { display: none; }
+  html[data-lang="de"] [data-de] { display: revert; }
+  html[data-lang="en"] [data-en] { display: revert; }
+  /* Block-level overrides for li/p/h elements */
+  html[data-lang="de"] li[data-de], html[data-lang="de"] p[data-de], html[data-lang="de"] h1[data-de], html[data-lang="de"] h2[data-de], html[data-lang="de"] h3[data-de], html[data-lang="de"] span[data-de] { display: revert; }
+  html[data-lang="en"] li[data-en], html[data-lang="en"] p[data-en], html[data-lang="en"] h1[data-en], html[data-lang="en"] h2[data-en], html[data-lang="en"] h3[data-en], html[data-lang="en"] span[data-en] { display: revert; }
+
+  /* Parallax-ish background blobs */
+  .bg-blob {
+    position: absolute; pointer-events: none;
+    border-radius: 50%; filter: blur(60px); opacity: .35;
+  }
+  .bg-blob.b1 { width: 360px; height: 360px; background: var(--pd-blue); top: -120px; right: -120px; }
+  .bg-blob.b2 { width: 240px; height: 240px; background: var(--pd-yellow); bottom: -80px; left: -80px; opacity: .25; }
+
+  /* === RESPONSIVE === */
+  .table-wrap { width: 100%; }
+
+  @media (max-width: 1024px) {
+    .slide { padding: 56px 48px; margin: 36px 20px; border-radius: 20px; }
+    .cover { padding: 72px 48px; min-height: 480px; }
+  }
+
+  @media (max-width: 768px) {
+    body { line-height: 1.55; }
+    .topbar-inner { padding: 12px 16px; gap: 12px; flex-wrap: wrap; }
+    .brand-row { gap: 12px; }
+    .brand-row img.pd { height: 22px; }
+    .brand-row img.dm { height: 18px; }
+    .brand-row .x { font-size: 11px; }
+    .lang-switch button { padding: 5px 12px; font-size: 11px; }
+
+    .slide {
+      padding: 56px 24px; margin: 20px 12px; border-radius: 16px;
+      text-align: center;
+    }
+    .slide h1, .slide h2 { text-align: center; }
+    .slide p, .slide .lead { text-align: center; margin-left: auto; margin-right: auto; }
+    .slide-kicker { display: inline-block; margin: 0 auto 18px; }
+    .slide-num { top: 16px; right: 16px; font-size: 10px; }
+    .slide h2 { font-size: clamp(26px, 6.4vw, 36px); }
+    .slide .lead { font-size: 17px; }
+
+    .cover { padding: 64px 24px; min-height: 460px; text-align: center; }
+    .cover .cover-top {
+      justify-content: center; flex-wrap: wrap; gap: 16px;
+      align-self: center;
+    }
+    .cover .cover-top img.pd { height: 44px; padding: 10px 14px; }
+    .cover .cover-top img.dm { height: 28px; }
+    .cover h1 { font-size: clamp(34px, 8.5vw, 52px); line-height: 1.04; }
+    .cover .lead { font-size: 17px; }
+    .cover .meta {
+      flex-direction: column; gap: 12px; text-align: center;
+      align-items: center;
+    }
+
+    /* Stats: 1 col, centered */
+    .stat-band { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+    .stat { padding: 24px 20px; text-align: center; }
+    .stat .num { font-size: 48px; }
+
+    /* Two-col stacks; content still left-aligned for readability */
+    .two-col { grid-template-columns: 1fr; gap: 32px; text-align: left; }
+    .two-col > div { text-align: left; }
+
+    /* Tables: horizontal scroll inside a wrap */
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      margin: 24px -8px 8px; padding: 0 8px 8px;
+      text-align: left;
+      mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    }
+    table.kw { min-width: 620px; font-size: 13px; }
+    table.kw thead th { padding: 10px 8px; font-size: 10px; }
+    table.kw tbody td { padding: 12px 8px; }
+    table.kw .kw-term { font-size: 14px; }
+    table.kw .rank { width: 24px; height: 24px; font-size: 12px; }
+
+    /* Invisibility list: stack each row */
+    ul.invis { text-align: left; margin-top: 28px; }
+    ul.invis li {
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      gap: 4px 12px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    ul.invis .term { grid-column: 1; grid-row: 1; }
+    ul.invis .pos { grid-column: 2; grid-row: 1; justify-self: end; }
+    ul.invis .vol { grid-column: 1 / -1; grid-row: 2; font-size: 12px; }
+
+    /* Callout: stays high-impact */
+    .callout { padding: 32px 22px; text-align: left; }
+    .callout p { font-size: 17px; text-align: left; }
+    .callout h3 { text-align: left; }
+
+    .deck-footer { padding: 20px 16px; }
+  }
+
+  @media (max-width: 480px) {
+    .slide { padding: 44px 18px; margin: 16px 8px; }
+    .cover { padding: 52px 18px; min-height: 420px; }
+    .cover h1 { font-size: clamp(28px, 9.5vw, 40px); }
+    .slide h2 { font-size: clamp(22px, 7.5vw, 30px); }
+    .slide .lead { font-size: 16px; }
+    .stat .num { font-size: 40px; }
+    .topbar-inner { padding: 10px 12px; }
+    .brand-row img.pd { height: 18px; }
+    .brand-row img.dm { height: 16px; }
+    .brand-row .x { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <img class="pd" src="pentadoc-logo.webp" alt="Pentadoc AG">
+      <span class="x">×</span>
+      <img class="dm" src="dm-logo-positive.svg" alt="Digital Movement">
+    </div>
+    <div class="lang-switch" role="tablist" aria-label="Language">
+      <button data-set-lang="de" class="active">DE</button>
+      <button data-set-lang="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<main class="deck">
+
+  <!-- ============== COVER ============== -->
+  <section class="slide cover" id="s1">
+    <div class="cover-top">
+      <img class="pd" src="pentadoc-logo.webp" alt="Pentadoc AG">
+      <span class="x">×</span>
+      <img class="dm" src="dm-logo-negative.svg" alt="Digital Movement">
+    </div>
+    <div>
+      <span class="slide-kicker" style="background:rgba(255,255,255,.12); color:#fff;">
+        <span data-de>SEO-Pitch · Mai 2026</span>
+        <span data-en>SEO Pitch · May 2026</span>
+      </span>
+      <h1 data-de>
+        Sie sind <span class="yellow">unsichtbar</span><br>
+        dort, wo Ihre Kunden suchen.
+      </h1>
+      <h1 data-en>
+        You're <span class="yellow">invisible</span><br>
+        where your buyers search.
+      </h1>
+      <p class="lead" data-de style="color:rgba(255,255,255,.9); max-width: 760px; margin-top: 24px;">
+        Eine ehrliche SEO-Analyse für Pentadoc AG — basierend auf echten Semrush-Daten zur deutschen Versicherungs- und DMS-Suche.
+      </p>
+      <p class="lead" data-en style="color:rgba(255,255,255,.9); max-width: 760px; margin-top: 24px;">
+        An honest SEO read for Pentadoc AG — built on live Semrush data from the German insurance + document-management search market.
+      </p>
+    </div>
+    <div class="meta">
+      <div><strong>DACH ·</strong> <span data-de>Versicherungsbranche</span><span data-en>Insurance industry</span></div>
+      <div><strong>SEMRUSH ·</strong> <span data-de>DE-Datenbank · Mai 2026</span><span data-en>DE database · May 2026</span></div>
+      <div><strong>FOKUS ·</strong> DMS · Input · Output · KI</div>
+    </div>
+  </section>
+
+  <!-- ============== SLIDE 2 — The reality ============== -->
+  <section class="slide" id="s2">
+    <div class="bg-blob b1"></div>
+    <span class="slide-num">02 / 06</span>
+    <span class="slide-kicker reveal">
+      <span data-de>Status quo</span><span data-en>The status quo</span>
+    </span>
+    <h2 class="reveal" data-de>88 % Ihres organischen Traffics sind Markensuche.</h2>
+    <h2 class="reveal" data-en>88% of your organic traffic is brand search.</h2>
+    <p class="lead reveal" data-de>
+      Menschen, die <em>Pentadoc</em> bereits kennen. Nur <strong class="accent">12 %</strong> kommen über kommerzielle Begriffe — und auch diese sind eng (Input Management, DOPiX).
+    </p>
+    <p class="lead reveal" data-en>
+      People who already know <em>Pentadoc</em> by name. Only <strong class="accent">12%</strong> arrives via commercial terms — and even those are narrow (Input Management, DOPiX).
+    </p>
+
+    <div class="stat-band reveal">
+      <div class="stat">
+        <div class="num" data-counter="79">0</div>
+        <div class="lbl" data-de>Rankende Keywords (DE)</div>
+        <div class="lbl" data-en>Ranking keywords (DE)</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-counter="254">0</div>
+        <div class="lbl" data-de>Organische Besuche / Monat</div>
+        <div class="lbl" data-en>Organic visits / month</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-counter="88" data-suffix="%">0</div>
+        <div class="lbl" data-de>Anteil Markensuche</div>
+        <div class="lbl" data-en>Share of brand search</div>
+      </div>
+    </div>
+
+    <p class="reveal" style="margin-top: 24px; color: var(--muted); font-size: 13px;">
+      <span data-de>Quelle: Semrush, pentadoc.com, DE-Datenbank, Desktop, Snapshot 14. Mai 2026.</span>
+      <span data-en>Source: Semrush, pentadoc.com, DE database, desktop, snapshot May 14, 2026.</span>
+    </p>
+  </section>
+
+  <!-- ============== SLIDE 3 — Top 5 today ============== -->
+  <section class="slide" id="s3">
+    <span class="slide-num">03 / 06</span>
+    <span class="slide-kicker reveal">
+      <span data-de>Was Sie heute bekommen</span><span data-en>What you get today</span>
+    </span>
+    <h2 class="reveal" data-de>Top 5 Suchbegriffe, die Traffic liefern.</h2>
+    <h2 class="reveal" data-en>Top 5 search terms driving traffic.</h2>
+    <p class="lead reveal" data-de>Zwei Marken-Keywords machen <strong>88 %</strong> aus. Die restlichen drei sind Nischen-Treffer.</p>
+    <p class="lead reveal" data-en>Two brand keywords carry <strong>88%</strong>. The other three are narrow niche hits.</p>
+
+    <div class="reveal">
+    <div class="table-wrap">
+    <table class="kw">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><span data-de>Keyword</span><span data-en>Keyword</span></th>
+          <th><span data-de>Position</span><span data-en>Position</span></th>
+          <th><span data-de>Volumen / Mt.</span><span data-en>Volume / mo</span></th>
+          <th>Traffic</th>
+          <th><span data-de>Anteil</span><span data-en>Share</span></th>
+          <th><span data-de>Typ</span><span data-en>Type</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank">1</span></td>
+          <td class="kw-term">pentadoc</td>
+          <td><span class="pill good">#1</span></td>
+          <td class="num-cell">170</td>
+          <td class="num-cell">136</td>
+          <td>
+            <div class="share-bar"><div class="bar" style="--w:.535"><span></span></div><span class="num-cell" style="min-width:48px;">53.5%</span></div>
+          </td>
+          <td><span class="pill warn"><span data-de>Marke</span><span data-en>Brand</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="rank">2</span></td>
+          <td class="kw-term">pentadoc ag</td>
+          <td><span class="pill good">#1</span></td>
+          <td class="num-cell">110</td>
+          <td class="num-cell">88</td>
+          <td>
+            <div class="share-bar"><div class="bar" style="--w:.346"><span></span></div><span class="num-cell" style="min-width:48px;">34.6%</span></div>
+          </td>
+          <td><span class="pill warn"><span data-de>Marke</span><span data-en>Brand</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="rank">3</span></td>
+          <td class="kw-term">input management</td>
+          <td><span class="pill">#5</span></td>
+          <td class="num-cell">260</td>
+          <td class="num-cell">9</td>
+          <td>
+            <div class="share-bar"><div class="bar" style="--w:.035"><span></span></div><span class="num-cell" style="min-width:48px;">3.5%</span></div>
+          </td>
+          <td><span class="pill"><span data-de>Service</span><span data-en>Service</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="rank">4</span></td>
+          <td class="kw-term">dopix</td>
+          <td><span class="pill">#4</span></td>
+          <td class="num-cell">170</td>
+          <td class="num-cell">5</td>
+          <td>
+            <div class="share-bar"><div class="bar" style="--w:.020"><span></span></div><span class="num-cell" style="min-width:48px;">2.0%</span></div>
+          </td>
+          <td><span class="pill"><span data-de>Software</span><span data-en>Software</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="rank">5</span></td>
+          <td class="kw-term">inputmanagement</td>
+          <td><span class="pill">#5</span></td>
+          <td class="num-cell">140</td>
+          <td class="num-cell">4</td>
+          <td>
+            <div class="share-bar"><div class="bar" style="--w:.016"><span></span></div><span class="num-cell" style="min-width:48px;">1.6%</span></div>
+          </td>
+          <td><span class="pill"><span data-de>Service</span><span data-en>Service</span></span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+
+    <p class="reveal" style="margin-top:12px; color:var(--muted); font-size:13px;">
+      <span data-de>Anteil = Anteil am gesamten organischen Traffic von pentadoc.com.</span>
+      <span data-en>Share = portion of pentadoc.com's total organic traffic.</span>
+    </p>
+  </section>
+
+  <!-- ============== SLIDE 4 — Where invisible ============== -->
+  <section class="slide" id="s4">
+    <div class="bg-blob b2"></div>
+    <span class="slide-num">04 / 06</span>
+    <span class="slide-kicker reveal">
+      <span data-de>Wo Sie unsichtbar sind</span><span data-en>Where you're invisible</span>
+    </span>
+    <h2 class="reveal" data-de>Bei Ihren echten Kauf-Keywords: Seite 2 und tiefer.</h2>
+    <h2 class="reveal" data-en>On your real commercial terms: page 2 and deeper.</h2>
+    <p class="lead reveal" data-de>
+      Pentadoc hat dazu Inhalte. Aber Google zeigt sie nicht. Jede dieser Suchen ist ein potenzieller <strong class="accent">Enterprise-Lead</strong> — der gerade bei einem Wettbewerber landet.
+    </p>
+    <p class="lead reveal" data-en>
+      Pentadoc has content on all of these. Google just doesn't show it. Each of these searches is a potential <strong class="accent">enterprise lead</strong> — currently landing on a competitor.
+    </p>
+
+    <ul class="invis reveal">
+      <li>
+        <span class="term">digitales dokumentenmanagement</span>
+        <span class="vol">880 / mo</span>
+        <span class="pos">#33</span>
+      </li>
+      <li>
+        <span class="term">output management</span>
+        <span class="vol">320 / mo</span>
+        <span class="pos">#18</span>
+      </li>
+      <li>
+        <span class="term">versicherungsbranche</span>
+        <span class="vol">210 / mo</span>
+        <span class="pos">#21</span>
+      </li>
+      <li>
+        <span class="term">ki in der versicherungsbranche</span>
+        <span class="vol">110 / mo</span>
+        <span class="pos">#26</span>
+      </li>
+      <li>
+        <span class="term">consulting versicherung</span>
+        <span class="vol">70 / mo</span>
+        <span class="pos">#46</span>
+      </li>
+      <li>
+        <span class="term">unternehmensberater versicherung</span>
+        <span class="vol">70 / mo</span>
+        <span class="pos">#83</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============== SLIDE 5 — Where the volume actually is ============== -->
+  <section class="slide" id="s5">
+    <span class="slide-num">05 / 06</span>
+    <span class="slide-kicker reveal">
+      <span data-de>Wo das Volumen wirklich liegt</span><span data-en>Where the volume actually is</span>
+    </span>
+    <h2 class="reveal" data-de>Was Ihre Zielkunden tatsächlich googeln.</h2>
+    <h2 class="reveal" data-en>What your target customers actually google.</h2>
+    <p class="lead reveal" data-de>
+      Wir haben vier Service-Cluster gescannt (DMS, Input/Output Management, Versicherungs-Digitalisierung, Beratung). Hier sind die Top 5 Begriffe, die ein Pentadoc-typischer Interessent eintippt.
+    </p>
+    <p class="lead reveal" data-en>
+      We scanned four service clusters (DMS, input/output management, insurance digitalization, consulting). Here are the top 5 terms a Pentadoc-shaped prospect types into Google.
+    </p>
+
+    <div class="reveal">
+    <div class="table-wrap">
+    <table class="kw">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Keyword</th>
+          <th><span data-de>Volumen / Mt.</span><span data-en>Volume / mo</span></th>
+          <th>KD %</th>
+          <th>CPC €</th>
+          <th><span data-de>Warum es für Pentadoc zählt</span><span data-en>Why it matters for Pentadoc</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank">1</span></td>
+          <td class="kw-term">dokumentenmanagement</td>
+          <td class="num-cell">2,900</td>
+          <td><span class="pill warn">33</span></td>
+          <td class="num-cell">4.08</td>
+          <td>
+            <span data-de>Der breite Service-Oberbegriff. Gemischte Intention — auch Privat/SMB.</span>
+            <span data-en>The broad service umbrella. Mixed intent — includes private/SMB.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank">2</span></td>
+          <td class="kw-term">dokumentenmanagement software</td>
+          <td class="num-cell">1,000</td>
+          <td><span class="pill warn">30</span></td>
+          <td class="num-cell">6.97</td>
+          <td>
+            <span data-de>Reine Kaufintention. IT-Teams in Versicherungen vergleichen DMS-Anbieter.</span>
+            <span data-en>Pure buyer intent. Insurance IT teams comparing DMS vendors.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank">3</span></td>
+          <td class="kw-term">dokumentenmanagement system</td>
+          <td class="num-cell">1,000</td>
+          <td><span class="pill bad">40</span></td>
+          <td class="num-cell">6.48</td>
+          <td>
+            <span data-de>Gleiche Kaufintention, etwas schwierigeres Ranking.</span>
+            <span data-en>Same buyer intent, slightly harder ranking.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank">4</span></td>
+          <td class="kw-term">digitales dokumentenmanagement</td>
+          <td class="num-cell">880</td>
+          <td><span class="pill warn">29</span></td>
+          <td class="num-cell">6.44</td>
+          <td>
+            <strong>
+              <span data-de>Stärkster ICP-Fit — exakt Pentadocs Positionierung.</span>
+              <span data-en>Strongest ICP fit — exactly Pentadoc's positioning.</span>
+            </strong>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank">5</span></td>
+          <td class="kw-term">output management</td>
+          <td class="num-cell">320</td>
+          <td><span class="pill good">12</span></td>
+          <td class="num-cell">—</td>
+          <td>
+            <span data-de>Pentadocs eigentliche Spezialität. Geringe Difficulty, ICP-perfekt.</span>
+            <span data-en>Pentadoc's actual specialty term. Low difficulty, ICP-perfect.</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:36px;">
+      <span data-de>Zweite Reihe — kleineres Volumen, sehr hoher Fit</span>
+      <span data-en>Second tier — smaller volume, very high fit</span>
+    </h3>
+    <div class="reveal">
+    <div class="table-wrap">
+    <table class="kw" style="margin-top:8px;">
+      <tbody>
+        <tr>
+          <td class="kw-term">input management</td>
+          <td class="num-cell">260 / mo</td>
+          <td><span class="pill good">KD 12</span></td>
+          <td>
+            <span data-de>Ihre andere Kerndienstleistung</span>
+            <span data-en>Your other core service</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="kw-term">digitalisierung versicherung</td>
+          <td class="num-cell">260 / mo</td>
+          <td><span class="pill">KD 22</span></td>
+          <td>
+            <span data-de>Top-of-Funnel Versicherungs-Transformation</span>
+            <span data-en>Top-of-funnel insurance digital transformation</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="kw-term">ki dokumentenmanagement</td>
+          <td class="num-cell">140 / mo</td>
+          <td><span class="pill">KD 28</span></td>
+          <td>
+            <span data-de>KI-Angle, im Aufstieg</span>
+            <span data-en>AI angle, emerging</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="kw-term">ki in der versicherungsbranche</td>
+          <td class="num-cell">110 / mo</td>
+          <td><span class="pill">KD 25</span></td>
+          <td>
+            <span data-de>Trend — Pentadoc publiziert schon dazu</span>
+            <span data-en>Trend — Pentadoc already publishes on it</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="kw-term">unternehmensberater versicherung</td>
+          <td class="num-cell">70 / mo</td>
+          <td><span class="pill warn">KD 14</span></td>
+          <td>
+            <span data-de>Bottom-Funnel — reines Kaufsignal</span>
+            <span data-en>Bottom funnel — pure buy signal</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============== SLIDE 6 — The play ============== -->
+  <section class="slide" id="s6">
+    <div class="bg-blob b1"></div>
+    <span class="slide-num">06 / 06</span>
+    <span class="slide-kicker reveal">
+      <span data-de>Der Spielzug</span><span data-en>The play</span>
+    </span>
+    <h2 class="reveal" data-de>
+      Dominieren Sie das DMS-Cluster — als <span class="yellow">Versicherungs-Spezialist</span>.
+    </h2>
+    <h2 class="reveal" data-en>
+      Own the DMS cluster — as the <span class="yellow">insurance industry specialist</span>.
+    </h2>
+
+    <div class="two-col reveal" style="margin-top:32px;">
+      <div>
+        <h3 data-de>Die ehrliche Einschätzung</h3>
+        <h3 data-en>The honest take</h3>
+        <p data-de>
+          Pentadocs Marktsprache ist klein. Das gesamte SEO-Universum "Versicherungs-Digital-Transformation-Beratung" liegt unter <strong>1.000 Suchanfragen/Monat</strong>.
+        </p>
+        <p data-en>
+          Pentadoc's market language is small. The entire "insurance digital transformation consulting" SEO universe sits below <strong>1,000 searches/month</strong>.
+        </p>
+        <p data-de>
+          Das echte Volumen sitzt im <strong>Dokumentenmanagement-Cluster</strong> (~5.000+/Monat) — und genau dort sind Sie heute unsichtbar.
+        </p>
+        <p data-en>
+          The real volume is in the <strong>document-management cluster</strong> (~5,000+/month) — exactly where you're invisible today.
+        </p>
+      </div>
+      <div>
+        <h3 data-de>Was wir vorschlagen</h3>
+        <h3 data-en>What we propose</h3>
+        <ul style="padding-left:18px; line-height:1.7;">
+          <li data-de>Cluster-Strategie um <em>digitales dokumentenmanagement</em> + <em>output / input management</em></li>
+          <li data-en>Cluster strategy around <em>digitales dokumentenmanagement</em> + <em>output / input management</em></li>
+          <li data-de>Positionierung als <strong>Versicherungs-DMS-Experte</strong> (kein generischer DMS-Anbieter)</li>
+          <li data-en>Position as the <strong>insurance-industry DMS expert</strong> (not a generic DMS vendor)</li>
+          <li data-de>KI-Content-Hub um <em>ki dokumentenmanagement</em> + <em>ki in der versicherungsbranche</em></li>
+          <li data-en>AI content hub around <em>ki dokumentenmanagement</em> + <em>ki in der versicherungsbranche</em></li>
+          <li data-de>Technisches SEO + Link-Aufbau auf Bestands-Content (Pos. 18-33 → Top 10 möglich)</li>
+          <li data-en>Technical SEO + link work on existing content (pos. 18-33 → top 10 achievable)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <h3>
+        <span data-de>Die Wette</span><span data-en>The bet</span>
+      </h3>
+      <p data-de>
+        Wir machen aus den <strong>5.000+/Monat DMS-Suchen</strong> qualifizierte Enterprise-Versicherungs-Leads — denn Pentadoc ist der einzige Anbieter, der das Cluster mit 25 Jahren Versicherungs-DNA besetzen kann.
+      </p>
+      <p data-en>
+        We turn the <strong>5,000+/month DMS searches</strong> into qualified enterprise insurance leads — because Pentadoc is the only provider that can own this cluster with 25 years of insurance DNA.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<div class="deck-footer">
+  <img src="dm-logo-positive.svg" alt="Digital Movement">
+  <span data-de>Digital Movement · SEO-Strategie für Pentadoc AG · Mai 2026</span>
+  <span data-en>Digital Movement · SEO strategy for Pentadoc AG · May 2026</span>
+</div>
+
+<script>
+  // Language toggle
+  const html = document.documentElement;
+  document.querySelectorAll('[data-set-lang]').forEach(b => {
+    b.addEventListener('click', () => {
+      const lang = b.dataset.setLang;
+      html.setAttribute('data-lang', lang);
+      html.setAttribute('lang', lang);
+      document.querySelectorAll('[data-set-lang]').forEach(x => x.classList.toggle('active', x.dataset.setLang === lang));
+      try { localStorage.setItem('pd-lang', lang); } catch (e) {}
+    });
+  });
+  // Restore language
+  try {
+    const saved = localStorage.getItem('pd-lang');
+    if (saved && (saved === 'de' || saved === 'en')) {
+      html.setAttribute('data-lang', saved);
+      html.setAttribute('lang', saved);
+      document.querySelectorAll('[data-set-lang]').forEach(x => x.classList.toggle('active', x.dataset.setLang === saved));
+    }
+  } catch (e) {}
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        // Animate counters
+        e.target.querySelectorAll('[data-counter]').forEach(el => {
+          const target = parseInt(el.dataset.counter, 10);
+          const suffix = el.dataset.suffix || '';
+          const dur = 1400; const start = performance.now();
+          const tick = (now) => {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(target * eased).toLocaleString('de-DE') + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.slide').forEach(s => io.observe(s));
+
+  // Parallax blobs
+  const blobs = document.querySelectorAll('.bg-blob');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    blobs.forEach((b, i) => {
+      b.style.transform = `translate3d(0, ${y * (i % 2 ? -0.06 : 0.08)}px, 0)`;
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
